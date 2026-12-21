@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: jewelry-jms
+  artemis:
+    mode: native
+    broker-url: ${ARTEMIS_URL:tcp://localhost:61616}
+    user: ${ARTEMIS_USER:jewelry}
+    password: ${ARTEMIS_PASSWORD}
+  jms:
+    pub-sub-domain: true
+    template:
+      qos-enabled: true
+      delivery-mode: persistent
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jewelry}
+    username: ${DB_USER:jewelry}
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  sql:
+    init:
+      mode: never
+  thymeleaf:
+    encoding: UTF-8
+  messages:
+    encoding: UTF-8
+  web:
+    locale: ru_RU
+    locale-resolver: fixed
+server:
+  port: ${SERVER_PORT:8083}
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+notifications:
+  from: ${MAIL_FROM:notifications@jewelry.example}
+  to: ${MAIL_TO:manager@jewelry.example}
+  threshold: ${STOCK_THRESHOLD:3}
