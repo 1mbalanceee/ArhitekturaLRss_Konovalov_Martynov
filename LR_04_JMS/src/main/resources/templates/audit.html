@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Журнал изменений', 'audit', ~{::section})}">
+<body>
+<section>
+    <p th:if="${#lists.isEmpty(entries)}">В журнале пока нет записей.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(entries)}">
+        <table class="audit">
+            <caption class="visually-hidden">История изменений категорий и изделий</caption>
+            <thead>
+            <tr>
+                <th scope="col">Дата и время (Самара)</th>
+                <th scope="col">Операция</th>
+                <th scope="col">Сущность</th>
+                <th scope="col">ID</th>
+                <th scope="col">Изменения</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="entry : ${entries}">
+                <td th:text="${entry.time}"></td>
+                <td th:text="${entry.operation}"></td>
+                <td th:text="${entry.entity}"></td>
+                <td th:text="${entry.id}"></td>
+                <td><div th:each="detail : ${entry.details}" th:text="${detail}"></div></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>
